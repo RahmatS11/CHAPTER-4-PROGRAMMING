@@ -2,19 +2,39 @@
 //
 
 #include <iostream>
+#include <cmath>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+int main() {
+    double weight, distance, rate;
+
+    cout << "Enter weight of package (kg): ";
+    cin >> weight;
+
+    if (weight <= 0 || weight > 20) {
+        cout << "Invalid weight.\n";
+        return 0;
+    }
+
+    cout << "Enter distance (miles): ";
+    cin >> distance;
+
+    if (distance < 10 || distance > 3000) {
+        cout << "Invalid distance.\n";
+        return 0;
+    }
+
+    if (weight <= 2)
+        rate = 1.10;
+    else if (weight <= 6)
+        rate = 2.20;
+    else if (weight <= 10)
+        rate = 3.70;
+    else
+        rate = 4.80;
+
+    double cost = rate * ceil(distance / 500.0);
+    cout << "Shipping cost: $" << cost << endl;
+
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
