@@ -1,20 +1,45 @@
 // CHAPTER 4 PROGRAMMING.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
-
 #include <iostream>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+int main() {
+    int month, year;
+    cout << "Enter month (1-12): ";
+    cin >> month;
+
+    if (month < 1 || month > 12) {
+        cout << "Invalid month. Try again.\n";
+        return 0;
+    }
+
+    cout << "Enter year: ";
+    cin >> year;
+
+    bool leapYear = false;
+
+    if (year % 100 == 0) {
+        if (year % 400 == 0)
+            leapYear = true;
+    }
+    else if (year % 4 == 0) {
+        leapYear = true;
+    }
+
+    int days;
+    if (month == 2) {
+        if (leapYear)
+            days = 29;
+        else
+            days = 28;
+    }
+    else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        days = 30;
+    }
+    else {
+        days = 31;
+    }
+
+    cout << days << " days\n";
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
