@@ -2,19 +2,56 @@
 //
 
 #include <iostream>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+int main() {
+    int choice;
+    const double PI = 3.14159;
+
+    cout << "Geometry Calculator\n";
+    cout << "1. Area of Circle\n";
+    cout << "2. Area of Rectangle\n";
+    cout << "3. Area of Triangle\n";
+    cout << "4. Quit\n";
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        double r;
+        cout << "Enter radius: ";
+        cin >> r;
+        if (r < 0) {
+            cout << "Invalid.\n";
+            return 0;
+        }
+        cout << "Area = " << PI * r * r << endl;
+    }
+    else if (choice == 2) {
+        double l, w;
+        cout << "Enter length and width: ";
+        cin >> l >> w;
+        if (l < 0 || w < 0) {
+            cout << "Invalid.\n";
+            return 0;
+        }
+        cout << "Area = " << l * w << endl;
+    }
+    else if (choice == 3) {
+        double b, h;
+        cout << "Enter base and height: ";
+        cin >> b >> h;
+        if (b < 0 || h < 0) {
+            cout << "Invalid.\n";
+            return 0;
+        }
+        cout << "Area = " << 0.5 * b * h << endl;
+    }
+    else if (choice == 4) {
+        cout << "Goodbye!\n";
+    }
+    else {
+        cout << "Invalid choice.\n";
+    }
+
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
